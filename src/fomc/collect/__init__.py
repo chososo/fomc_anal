@@ -1,0 +1,1 @@
+"""fomc.collect subpackage."""
