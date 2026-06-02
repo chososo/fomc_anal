@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 # Allowed enumerations (kept loose; validation is advisory, not enforced)
@@ -16,7 +16,7 @@ ROLES = {"chair", "vice_chair", "governor", "president", "other"}
 
 
 def _utcnow_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 @dataclass(slots=True)
@@ -50,7 +50,7 @@ class Utterance:
         return row
 
     @classmethod
-    def from_row(cls, row: dict[str, Any]) -> "Utterance":
+    def from_row(cls, row: dict[str, Any]) -> Utterance:
         kept = {f for f in cls.__dataclass_fields__}  # noqa: F841 (clarity)
         return cls(
             speaker=row["speaker"],
