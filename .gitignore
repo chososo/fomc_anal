@@ -1,0 +1,36 @@
+# Secrets
+.env
+
+# Immutable raw data (never commit; keep dir via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+
+# Local DB and processed artifacts
+fomc.db
+fomc.db-journal
+data/processed/*
+!data/processed/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+
+# Caches
+.cache/
+*.cache
+.judge_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
